@@ -1,1 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
 
+<head>
+	<meta charset="UTF-8">
+	<title>Happy Birthday Slider</title>
+	<style>
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			text-align: center;
+			background: #000;
+			color: #fff;
+		}
+
+		#timer {
+			font-size: 2em;
+			margin-top: 20vh;
+		}
+
+		#startBtn {
+			display: none;
+			margin-top: 20px;
+			padding: 15px 30px;
+			font-size: 1.5em;
+			cursor: pointer;
+		}
+
+		#slider {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			background: #000;
+			align-items: center;
+			justify-content: center;
+		}
+
+		#slider img {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			position: absolute;
+			opacity: 0;
+			transition: opacity 1s;
+		}
+
+		#slider img.active {
+			opacity: 1;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>🎉 Святковий таймер 🎉</h1>
+	<div id="timer"></div>
+	<button id="startBtn">тицьни на мене</button>
+	<div id="slider">
+		<img src="1.webp" class="active">
+		<img src="2.webp">
+		<img src="3.webp">
+		<img src="4.webp">
+		<img src="5.webp">
+		<img src="6.webp">
+		<img src="7.webp">
+		<img src="8.webp">
+		<img src="9.webp">
+		<img src="10.webp">
+		<img src="11.webp">
+		<img src="12.webp">
+		<img src="13.webp">
+		<img src="14.webp">
+		<img src="15.webp">
+		<img src="16.webp">
+		<img src="17.webp">
+		<img src="18.webp">
+		<img src="19.webp">
+		<img src="20.webp">
+		<img src="21.webp">
+		<img src="22.webp">
+		<img src="23.webp">
+		<img src="24.webp">
+		<img src="25.webp">
+	</div>
+	<audio id="music" src="happy.mp3"></audio>
+
+	<script>
+		const timerEl = document.getElementById("timer");
+		const startBtn = document.getElementById("startBtn");
+		const slider = document.getElementById("slider");
+		const music = document.getElementById("music");
+
+		// Кінцева дата: 29 квітня 2026, 23:25
+		const targetDate = new Date("2026-04-29T23:30:00");
+
+		const countdown = setInterval(() => {
+			const now = new Date();
+			const diff = targetDate - now;
+
+			if (diff <= 0) {
+				clearInterval(countdown);
+				timerEl.style.display = "none";
+				startBtn.style.display = "inline-block";
+			} else {
+				const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+				const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+				const minutes = Math.floor((diff / (1000 * 60)) % 60);
+				const seconds = Math.floor((diff / 1000) % 60);
+
+				timerEl.textContent = `${days}д ${hours}г ${minutes}хв ${seconds}с`;
+			}
+		}, 1000);
+
+		startBtn.addEventListener("click", () => {
+			startBtn.style.display = "none";
+			slider.style.display = "flex";
+			music.play();
+
+			const images = slider.querySelectorAll("img");
+			let index = 0;
+			setInterval(() => {
+				images[index].classList.remove("active");
+				index = (index + 1) % images.length;
+				images[index].classList.add("active");
+			}, 3000);
+		});
+	</script>
+</body>
+
+</html>
